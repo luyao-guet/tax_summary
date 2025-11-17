@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试</title>
+</head>
+<body>
+    <h1>发票管理API测试</h1>
+    <button onclick="testInvoicesAPI()">测试发票列表API</button>
+    <button onclick="testStatsAPI()">测试统计API</button>
+    <button onclick="testFrontendAPI()">测试前端API调用</button>
+    <button onclick="simulateFrontendLogic()">模拟前端逻辑</button>
+    <div id="result"></div>
+
+    <script>
+        async function testInvoicesAPI() {
+            try {
+                const response = await fetch('http://localhost:3001/api/invoices');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = `
+                    <h2>发票列表API结果:</h2>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>发票列表API错误:</h2>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+
+        async function testStatsAPI() {
+            try {
+                const response = await fetch('http://localhost:3001/api/invoices/stats');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = `
+                    <h2>统计API结果:</h2>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>统计API错误:</h2>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+
+        async function testFrontendAPI() {
+            try {
+                // 模拟前端的axios调用
+                const response = await fetch('/api/invoices', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                document.getElementById('result').innerHTML = `
+                    <h2>前端API调用结果:</h2>
+                    <p>数据长度: ${data.data ? data.data.length : '无数据'}</p>
+                    <p>分页信息: ${JSON.stringify(data.pagination)}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>前端API调用错误:</h2>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+
+        // 模拟前端的数据处理逻辑
+        function simulateFrontendLogic() {
+            const mockResponse = {
+                success: true,
+                data: [
+                    { id: 1, invoice_number: "TEST001", buyer_name: "测试公司", total_amount: 1000 },
+                    { id: 2, invoice_number: "TEST002", buyer_name: "测试公司2", total_amount: 2000 }
+                ],
+                pagination: { total: 375, page: 1, pageSize: 10 }
+            };
+
+            const invoices = mockResponse.data;
+            const pagination = {
+                current: 1,
+                pageSize: 10,
+                total: mockResponse.pagination.total
+            };
+
+            document.getElementById('result').innerHTML = `
+                <h2>模拟前端数据处理:</h2>
+                <p>发票数量: ${invoices.length}</p>
+                <p>分页信息: ${JSON.stringify(pagination)}</p>
+                <pre>${JSON.stringify(invoices, null, 2)}</pre>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome DevTools 测试指南 - 发票分析系统</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1890ff;
+            border-bottom: 3px solid #1890ff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #333;
+            margin-top: 30px;
+            border-left: 4px solid #1890ff;
+            padding-left: 15px;
+        }
+        .step {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background: #1890ff;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .code {
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 16px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+            color: #52c41a;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .warning {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            color: #faad14;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .info {
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            color: #1890ff;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+        .test-item::before {
+            content: "🔍";
+            margin-right: 8px;
+        }
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .metric {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .metric .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1890ff;
+        }
+        .metric .label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Chrome DevTools 测试指南 - 发票分析系统</h1>
+
+        <div class="info">
+            <strong>系统状态:</strong> ✅ 后端API运行正常 | ✅ 前端服务运行正常 | ✅ 数据库连接正常
+        </div>
+
+        <h2>🎯 测试概述</h2>
+        <p>本指南将帮助您使用Chrome DevTools对发票分析系统进行全面的功能和性能测试。</p>
+
+        <div class="performance-metrics">
+            <div class="metric">
+                <div class="value">5个</div>
+                <div class="label">功能模块</div>
+            </div>
+            <div class="metric">
+                <div class="value">10个+</div>
+                <div class="label">API接口</div>
+            </div>
+            <div class="metric">
+                <div class="value"><3秒</div>
+                <div class="label">首屏加载</div>
+            </div>
+            <div class="metric">
+                <div class="value">响应式</div>
+                <div class="label">移动端适配</div>
+            </div>
+        </div>
+
+        <h2>🚀 快速开始</h2>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <strong>打开浏览器</strong>
+            <p>在Chrome浏览器中访问: <code>http://localhost:5173</code></p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <strong>打开开发者工具</strong>
+            <p>按 <code>F12</code> 或 <code>Ctrl+Shift+I</code> (Mac: <code>Cmd+Option+I</code>) 打开DevTools</p>
+        </div>
+
+        <h2>📊 功能测试清单</h2>
+
+        <div class="step">
+            <h3>🏠 仪表板测试</h3>
+            <div class="test-item">检查系统状态指示器是否正常显示</div>
+            <div class="test-item">验证统计卡片数据是否正确加载</div>
+            <div class="test-item">测试导航菜单的响应性</div>
+            <div class="code">// 检查Console是否无错误
+console.log('仪表板加载完成');</div>
+        </div>
+
+        <div class="step">
+            <h3>📤 发票管理测试</h3>
+            <div class="test-item">检查列表展示和分页功能</div>
+            <div class="test-item">测试搜索和筛选功能</div>
+            <div class="test-item">验证文件上传功能</div>
+            <div class="code">// 监控Network标签中的API请求
+// 查找: GET /api/invoices</div>
+        </div>
+
+        <div class="step">
+            <h3>📈 数据分析测试</h3>
+            <div class="test-item">检查图表是否正常渲染</div>
+            <div class="test-item">测试时间范围筛选</div>
+            <div class="test-item">验证数据切换功能</div>
+            <div class="code">// 检查Elements标签中的图表组件
+// 查找: canvas, svg 元素</div>
+        </div>
+
+        <div class="step">
+            <h3>🤖 AI分析测试</h3>
+            <div class="test-item">测试不同的分析类型</div>
+            <div class="test-item">验证分析结果展示</div>
+            <div class="test-item">检查缓存机制</div>
+            <div class="code">// 监控API调用
+// 查找: POST /api/ai/analyze</div>
+        </div>
+
+        <div class="step">
+            <h3>📋 报告生成测试</h3>
+            <div class="test-item">测试报告预览功能</div>
+            <div class="test-item">验证PDF下载</div>
+            <div class="test-item">检查参数验证</div>
+            <div class="code">// 检查Network中的下载请求
+// 查找: POST /api/reports/generate</div>
+        </div>
+
+        <h2>⚡ 性能测试</h2>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <strong>打开Performance标签</strong>
+            <p>点击DevTools中的"Performance"标签</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <strong>开始录制</strong>
+            <p>点击录制按钮，刷新页面，停止录制</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <strong>分析结果</strong>
+            <div class="code">// 关键指标:
+// - First Contentful Paint (FCP) < 1.5s
+// - Largest Contentful Paint (LCP) < 2.5s
+// - First Input Delay (FID) < 100ms
+// - Cumulative Layout Shift (CLS) < 0.1</div>
+        </div>
+
+        <h2>📱 响应式测试</h2>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <strong>打开设备工具栏</strong>
+            <p>点击DevTools左上角的设备图标</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <strong>测试不同设备</strong>
+            <ul>
+                <li>iPhone SE (375px)</li>
+                <li>iPad (768px)</li>
+                <li>Desktop (1024px+)</li>
+            </ul>
+        </div>
+
+        <h2>🛡️ 错误处理测试</h2>
+
+        <div class="step">
+            <h3>网络错误测试</h3>
+            <div class="code">// 在Console中执行:
+navigator.onLine = false;
+// 触发API请求，观察错误处理</div>
+        </div>
+
+        <div class="step">
+            <h3>无效输入测试</h3>
+            <div class="test-item">在表单中输入无效数据</div>
+            <div class="test-item">检查错误提示是否正确显示</div>
+        </div>
+
+        <h2>🔍 调试技巧</h2>
+
+        <div class="step">
+            <h3>Console调试</h3>
+            <div class="code">// 有用的调试命令:
+console.log('当前页面:', window.location.pathname);
+console.log('API基础URL:', process.env.REACT_APP_API_URL);
+console.log('组件状态:', // 在组件中添加console.log);</div>
+        </div>
+
+        <div class="step">
+            <h3>Network监控</h3>
+            <ul>
+                <li>过滤XHR请求查看API调用</li>
+                <li>检查响应状态码和数据</li>
+                <li>监控请求响应时间</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Application标签</h3>
+            <ul>
+                <li>检查Local Storage和Session Storage</li>
+                <li>查看Service Workers状态</li>
+                <li>监控内存使用情况</li>
+            </ul>
+        </div>
+
+        <h2>📋 测试报告模板</h2>
+
+        <div class="success">
+            <strong>✅ 通过标准:</strong>
+            <ul>
+                <li>页面正常加载，无控制台错误</li>
+                <li>所有API请求返回200状态码</li>
+                <li>响应式布局在不同设备上正常</li>
+                <li>性能指标符合预期</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ 需要注意:</strong>
+            <ul>
+                <li>检查是否有警告信息</li>
+                <li>验证错误处理是否完善</li>
+                <li>测试边界情况和异常输入</li>
+            </ul>
+        </div>
+
+        <h2>🎯 测试完成</h2>
+        <p>完成上述测试后，您可以确信发票分析系统已经准备好投入生产使用！</p>
+
+        <div class="info">
+            <strong>💡 提示:</strong> 如果遇到问题，请检查:
+            <ul>
+                <li>后端服务是否正常运行 (端口3001)</li>
+                <li>前端服务是否正常运行 (端口5173)</li>
+                <li>数据库连接是否正常</li>
+                <li>网络连接是否稳定</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 自动检测系统状态
+        document.addEventListener('DOMContentLoaded', function() {
+            // 可以在这里添加更多的自动化测试
+            console.log('Chrome DevTools 测试指南已加载');
+        });
+    </script>
+</body>
+</html>

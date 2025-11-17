@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调试测试</title>
+</head>
+<body>
+    <h1>前端调试测试</h1>
+    <button onclick="testAPI()">测试API调用</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            result.innerHTML = '正在调用API...';
+
+            try {
+                const response = await fetch('/api/invoices');
+                const data = await response.json();
+
+                result.innerHTML = `
+                    <h2>API调用成功</h2>
+                    <p>状态: ${response.status}</p>
+                    <p>数据长度: ${data.data ? data.data.length : '无数据'}</p>
+                    <p>分页: ${data.pagination ? '有' : '无'}</p>
+                    <details>
+                        <summary>完整响应</summary>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    </details>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <h2>API调用失败</h2>
+                    <p>错误: ${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
